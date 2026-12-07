@@ -6,6 +6,8 @@ import { configRouter } from "./routes/config";
 import { sessionRouter } from "./routes/session";
 import { simliRouter } from "./routes/simli";
 import { ttsRouter } from "./routes/tts";
+import { trackRouter } from "./routes/track";
+import { adminRouter } from "./routes/admin";
 
 const app = express();
 app.disable("x-powered-by");
@@ -45,6 +47,8 @@ app.use("/api/realtime/session", sessionRouter);
 app.use("/api/simli/session", simliRouter);
 app.use("/api/coach", coachRouter);
 app.use("/api/tts", ttsRouter);
+app.use("/api/track", trackRouter);
+app.use("/api/admin", adminRouter);
 
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   console.error("[server] unhandled", err);

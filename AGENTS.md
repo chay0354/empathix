@@ -159,6 +159,13 @@ UI / code:
 - Never put the OpenAI key or prompts in FRONT. New AI calls go through a BACK route.
 - Validate all browser input in BACK (`src/lib/validate.ts`).
 
+## 8a. Users, usage tracking and admin screen
+
+- **Registration**: the welcome screen asks for name + email (`components/Welcome.tsx`, `lib/user.ts`). The user id is kept in localStorage.
+- **Tracking**: FRONT sends metadata-only events (`visit`, `sim_start`, `sim_end`, `feedback`: scenario, language, duration, how it ended) to `POST /api/track/*` (`BACK/src/routes/track.ts`). Never transcripts or recordings.
+- **Database**: Supabase project `empathix` (`BACK/supabase/schema.sql`). Tables have RLS with no policies; BACK calls only three SECURITY DEFINER functions with the publishable key (`BACK/src/lib/db.ts`).
+- **Admin screen**: `/admin-7q4x9k` (not linked anywhere, `noindex`). The password is checked inside the database against a bcrypt hash (`admin_config`); failed attempts are throttled. Stats are computed in `BACK/src/routes/admin.ts`.
+
 ## 9. Known limitations / next steps
 
 - Personal area and recordings are **browser-local** (no accounts). Accounts + server storage ("option G") is a separate, unapproved scope.

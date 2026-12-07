@@ -319,3 +319,49 @@ button { font-family: inherit; }
   .ex-doc h2 { color: #000; }
   @page { margin: 18mm; }
 }
+
+/* Registration (welcome) */
+.ex-reg { display: grid; gap: var(--space-4); width: min(420px, 100%); margin: var(--space-8) auto 0; text-align: start; }
+.ex-reg .ex-btn { justify-self: center; margin-top: var(--space-2); }
+
+/* Admin */
+.ex-admin-login { display: grid; gap: var(--space-4); width: min(420px, 100%); padding: var(--space-8); }
+.ex-admin { width: min(1200px, 100%); margin: var(--space-6) auto 0; padding: var(--space-8); }
+.ex-admin__tools { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.ex-admin__h { font: 700 20px/28px var(--font-sans); margin: var(--space-12) 0 var(--space-4); }
+.ex-admin__h3 { font: 600 16px/22px var(--font-sans); margin: 0 0 var(--space-3); }
+.ex-admin__search { max-width: 360px; margin-bottom: var(--space-4); }
+.ex-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-3); margin-top: var(--space-6); }
+.ex-kpi { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--cream-50); }
+.ex-kpi__value { font: 700 28px/34px var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ex-kpi__label { font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
+.ex-legend { display: flex; gap: var(--space-4); font: 400 14px/20px var(--font-sans); color: var(--ink-muted); margin-bottom: var(--space-3); }
+.ex-legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ex-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.ex-dot--a, .ex-bars__bar--a { background: var(--blue-500); }
+.ex-dot--b, .ex-bars__bar--b { background: var(--gold-500); }
+.ex-bars { display: flex; align-items: stretch; gap: 3px; height: 180px; direction: ltr; border-bottom: 1px solid var(--line); padding-bottom: 20px; position: relative; }
+.ex-bars__col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; position: relative; min-width: 0; }
+.ex-bars__pair { flex: 1; display: flex; align-items: flex-end; gap: 1px; }
+.ex-bars__bar { flex: 1; border-radius: 3px 3px 0 0; min-height: 0; }
+.ex-bars__x { position: absolute; inset-block-end: -20px; inset-inline: 0; text-align: center; font: 400 11px/16px var(--font-sans); color: var(--ink-subtle); }
+.ex-breakdowns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); margin-top: var(--space-12); }
+.ex-breakdown { padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.ex-meter { margin-bottom: var(--space-3); }
+.ex-meter__row { display: flex; justify-content: space-between; gap: var(--space-2); font: 400 14px/20px var(--font-sans); margin-bottom: var(--space-1); }
+.ex-meter__track { height: 8px; border-radius: var(--radius-pill); background: var(--cream-100); overflow: hidden; }
+.ex-meter__track span { display: block; height: 100%; background: var(--blue-500); border-radius: var(--radius-pill); }
+.ex-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.ex-table { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--font-sans); }
+.ex-table th, .ex-table td { padding: var(--space-3); text-align: start; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ex-table th { font-weight: 600; color: var(--ink-muted); background: var(--cream-50); }
+.ex-table tr.is-open td { background: var(--blue-50); }
+.ex-table__detail td { white-space: normal; background: var(--cream-50); }
+.ex-table .ex-link svg { width: 16px; height: 16px; }
+.ex-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); font: 400 14px/20px var(--font-sans); max-height: 420px; overflow-y: auto; }
+.ex-feed li { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.ex-feed__at { color: var(--ink-subtle); font-variant-numeric: tabular-nums; min-width: 120px; }
+@media (max-width: 720px) {
+  .ex-admin { padding: 16px; }
+  .ex-bars__x { font-size: 9px; }
+}

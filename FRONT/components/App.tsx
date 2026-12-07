@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { useCallback, useEffect, useState } from "react";
 import { getRecording, newId, saveRecording, saveSession } from "@/lib/storage";
 import type { Feedback, SessionRecord, Setup } from "@/lib/types";
+import { track, trackVisit } from "@/lib/user";
 import { useLang } from "./LangProvider";
 import { TopBar } from "./TopBar";
 import { Welcome } from "./Welcome";
@@ -29,6 +30,7 @@ export function App() {
 
   useEffect(() => {
     api("/api/config").then((r) => r.json()).then((c) => setMock(!!c.mock)).catch(() => setMock(true));
+    trackVisit();
   }, []);
   useEffect(() => { setSetup((s) => ({ ...s, lang })); }, [lang]);
   useEffect(() => { window.scrollTo(0, 0); }, [stage]);
@@ -54,6 +56,7 @@ export function App() {
       const done = { ...r, feedback };
       saveSession(done);
       setRec(done);
+      track("feedback", { sessionId: r.id, limited: !!feedback.limited, lang: r.setup.lang, situation: r.setup.situation, employee: r.setup.employee });
       setStage("feedback");
     } catch {
       setCoachError(true);
@@ -79,10 +82,15 @@ export function App() {
     };
     saveSession(r);
     setRec(r);
+    track("sim_end", { sessionId: id, durationSec: res.durationSec, endedBy: res.endedBy, turns: res.turns.length, attempt: r.attempt, lang: setup.lang, situation: setup.situation, employee: setup.employee });
     void runCoach(r);
   }, [setup, previous, challenge, record, mock, runCoach]);
 
-  const startCall = () => { setCallKey((k) => k + 1); setStage("call"); };
+  const startCall = () => {
+    track("sim_start", { lang: setup.lang, situation: setup.situation, employee: setup.employee, attempt: previous ? previous.attempt + 1 : 1, mock });
+    setCallKey((k) => k + 1);
+    setStage("call");
+  };
   const retry = () => {
     if (!rec?.feedback) return;
     setPrevious(rec);

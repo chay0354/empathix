@@ -15,7 +15,11 @@ export const env = {
   ratePerMin: Number(process.env.RATE_LIMIT_PER_MIN) || 30,
   simliKey: () => process.env.SIMLI_API_KEY || "",
   simliMaxSession: Number(process.env.SIMLI_MAX_SESSION_SECONDS) || 600,
-  simliMaxIdle: Number(process.env.SIMLI_MAX_IDLE_SECONDS) || 120
+  simliMaxIdle: Number(process.env.SIMLI_MAX_IDLE_SECONDS) || 120,
+  // Users + usage tracking (Supabase project "empathix"). The publishable key is public by design:
+  // the database exposes only validated functions to it (see BACK/supabase/schema.sql).
+  supabaseUrl: () => process.env.SUPABASE_URL ?? "https://pqhrxitpviaymqanlhks.supabase.co",
+  supabaseKey: () => process.env.SUPABASE_KEY ?? "sb_publishable_7PgLhAeT5BOsSnB25M-5sQ_5DZZC4Y-"
 };
 
 export const isMock = () => !env.key();
