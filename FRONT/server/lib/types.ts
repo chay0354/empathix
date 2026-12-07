@@ -1,6 +1,7 @@
 export type Lang = "he" | "en" | "fr";
 export type EmployeeId = "experienced" | "new" | "challenging" | "custom";
 export type SituationId = "performance" | "workload" | "conflict" | "custom";
+/** Realtime voices the employee can speak with. */
 export type VoiceId = "cedar" | "verse" | "ash" | "marin" | "coral" | "sage";
 
 export interface Setup {

@@ -1,7 +1,7 @@
 -- Empathix users + usage tracking (admin screen). Applied to the Supabase project "empathix".
 --
 -- Security model: RLS is on for every table with no policies, so the public (anon) key cannot read
--- or write any table directly. BACK calls only the three SECURITY DEFINER functions below:
+-- or write any table directly. The server (FRONT/server) calls only the three SECURITY DEFINER functions below:
 --   track_register / track_event — write-only, validated, metadata only (no transcripts/recordings)
 --   admin_data(password)         — returns users + events only for the right admin password
 -- The admin password is stored only as a bcrypt hash in admin_config (set it with:

@@ -9,12 +9,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "express": "4.21.2",
     "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "simli-client": "^3.0.2"
   },
   "devDependencies": {
+    "@types/express": "4.17.21",
     "@types/node": "22.15.3",
     "@types/react": "19.1.12",
     "@types/react-dom": "19.1.9",

@@ -6,7 +6,7 @@ import { useLang } from "./LangProvider";
 import { TopBar } from "./TopBar";
 import { Chevron, Retry } from "./icons";
 
-/** Admin screen (reachable only by its dedicated link). The password is checked by BACK. */
+/** Admin screen (reachable only by its dedicated link). The password is checked server-side (in the database). */
 
 interface HistoryItem { type: string; at: string; data: Record<string, unknown> | null }
 interface UserRow {

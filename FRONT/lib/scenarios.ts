@@ -1,4 +1,4 @@
-/** UI-side scenario data: names and the brief shown before the call. Prompts live in BACK/src/lib. */
+/** UI-side scenario data: names and the brief shown before the call. Prompts live in server/lib (server-side only). */
 import type { EmployeeId, Lang, Setup, SituationId } from "./types";
 
 export interface EmployeePreset {

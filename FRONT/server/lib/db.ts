@@ -1,7 +1,7 @@
 import { env } from "./env";
 
 /**
- * Supabase client for users, usage tracking and the admin screen (see BACK/supabase/schema.sql).
+ * Supabase client for users, usage tracking and the admin screen (see supabase/schema.sql).
  * The database exposes no tables to this key: only three validated functions (RPC).
  * The admin password is verified inside the database against a bcrypt hash.
  */
