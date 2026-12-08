@@ -76,7 +76,7 @@ Key points:
 | `components/LangProvider.tsx` | Language context; sets `<html lang dir>`. |
 | `lib/call.ts` | `RealtimeCall` (WebRTC to OpenAI, transcript ordering, recording via MediaRecorder, voice level) and `MockCall`. |
 | `lib/api.ts` | `api(path)` → same-origin `/api/...` (or `NEXT_PUBLIC_API_URL + path` if set). All API calls go through it. |
-| `lib/user.ts` | Registered user (name + email) of this browser and fire-and-forget usage tracking. |
+| `lib/user.ts` | Anonymous user id of this browser (no sign-up) and fire-and-forget usage tracking. |
 | `components/AdminPanel.tsx` | Admin screen at `/admin-7q4x9k` (password checked server-side). |
 | `lib/i18n.ts` | **All UI strings** for he / en / fr. Add a key to all three languages. |
 | `lib/scenarios.ts` | Employee names per language, situation briefs shown to the user. |
@@ -158,9 +158,9 @@ UI / code:
 
 ## 8a. Users, usage tracking and admin screen
 
-- **Registration**: the welcome screen asks for name + email (`components/Welcome.tsx`, `lib/user.ts`). The user id is kept in localStorage.
+- **No sign-up**: each browser gets an anonymous user id on its first visit (`lib/user.ts` → `POST /api/track/visitor`), kept in localStorage. The admin screen shows users as "User #n".
 - **Tracking**: FRONT sends metadata-only events (`visit`, `sim_start`, `sim_end`, `feedback`: scenario, language, duration, how it ended) to `POST /api/track/*` (`FRONT/server/routes/track.ts`). Never transcripts or recordings.
-- **Database**: Supabase project `empathix` (`supabase/schema.sql`). Tables have RLS with no policies; the server calls only three SECURITY DEFINER functions with the publishable key (`FRONT/server/lib/db.ts`).
+- **Database**: Supabase project `empathix` (`supabase/schema.sql`). Tables have RLS with no policies; the server calls only three SECURITY DEFINER functions (`track_visitor`, `track_event`, `admin_data`) with the publishable key (`FRONT/server/lib/db.ts`).
 - **Admin screen**: `/admin-7q4x9k` (not linked anywhere, `noindex`). The password is checked inside the database against a bcrypt hash (`admin_config`); failed attempts are throttled. Stats are computed in `FRONT/server/routes/admin.ts`.
 
 ## 9. Known limitations / next steps

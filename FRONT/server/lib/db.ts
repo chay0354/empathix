@@ -26,8 +26,9 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
 
 export interface UserRow {
   id: string;
-  name: string;
-  email: string;
+  seq: number;
+  name: string | null;
+  email: string | null;
   lang: string;
   created_at: string;
   last_seen: string;
@@ -41,9 +42,8 @@ export interface EventRow {
   data: Record<string, unknown> | null;
 }
 
-/** Create the user, or return the existing one with the same email. */
-export const registerUser = (name: string, email: string, lang: string) =>
-  rpc<string>("track_register", { p_name: name, p_email: email, p_lang: lang });
+/** Create an anonymous visitor (one per browser). Returns its id. */
+export const createVisitor = (lang: string) => rpc<string>("track_visitor", { p_lang: lang });
 
 /** Returns false when the user id is unknown. */
 export const addEvent = (userId: string, type: string, data: Record<string, unknown> | null) =>

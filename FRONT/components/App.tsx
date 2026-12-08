@@ -30,7 +30,7 @@ export function App() {
 
   useEffect(() => {
     api("/api/config").then((r) => r.json()).then((c) => setMock(!!c.mock)).catch(() => setMock(true));
-    trackVisit();
+    trackVisit(lang);
   }, []);
   useEffect(() => { setSetup((s) => ({ ...s, lang })); }, [lang]);
   useEffect(() => { window.scrollTo(0, 0); }, [stage]);

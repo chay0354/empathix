@@ -82,12 +82,13 @@ export const adminRouter = Router()
         const ue = evs.filter((e) => e.type === "sim_end");
         return {
           id: u.id,
+          seq: u.seq,
           name: u.name,
           email: u.email,
           lang: u.lang,
           createdAt: u.created_at,
           lastSeen: u.last_seen,
-          visits: evs.filter((e) => e.type === "visit" || e.type === "register").length,
+          visits: Math.max(1, evs.filter((e) => e.type === "visit").length),
           simulations: evs.filter((e) => e.type === "sim_start").length,
           completed: evs.filter((e) => e.type === "feedback").length,
           minutes: Math.round(ue.reduce((a, e) => a + (Number(of(e, "durationSec")) || 0), 0) / 60),
@@ -95,7 +96,7 @@ export const adminRouter = Router()
         };
       });
 
-      const nameOf = new Map(users.map((u) => [u.id, u.name]));
+      const seqOf = new Map(users.map((u) => [u.id, u.seq]));
       res.json({
         configured: true,
         generatedAt: new Date().toISOString(),
@@ -123,7 +124,7 @@ export const adminRouter = Router()
         daily,
         hours,
         users: userRows,
-        recent: events.slice(0, 100).map((e) => ({ type: e.type, at: e.created_at, user: nameOf.get(e.user_id) ?? "—", data: e.data }))
+        recent: events.slice(0, 100).map((e) => ({ type: e.type, at: e.created_at, userSeq: seqOf.get(e.user_id) ?? null, data: e.data }))
       });
     } catch (e) {
       if (e instanceof DbError && e.body.includes("too_many_attempts")) return res.status(429).json({ error: "too_many_attempts" });

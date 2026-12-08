@@ -30,15 +30,8 @@ export function parseTurns(x: unknown): Turn[] {
     .map((t, i) => ({ id: String(t.id ?? i), role: t.role, text: String(t.text).slice(0, 2000), t: Number(t.t) || 0 }));
 }
 
-/** Registration from the welcome screen: name + email. */
-export function parseRegistration(x: unknown): { name: string; email: string; lang: Lang } | null {
-  if (!x || typeof x !== "object") return null;
-  const s = x as Record<string, unknown>;
-  const name = typeof s.name === "string" ? s.name.trim().slice(0, 80) : "";
-  const email = typeof s.email === "string" ? s.email.trim().toLowerCase().slice(0, 160) : "";
-  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
-  return { name, email, lang: LANGS.includes(s.lang as Lang) ? (s.lang as Lang) : "he" };
-}
+/** Language of an anonymous visitor (defaults to Hebrew). */
+export const parseLang = (x: unknown): Lang => (LANGS.includes(x as Lang) ? (x as Lang) : "he");
 
 const EVENT_TYPES = ["visit", "sim_start", "sim_end", "feedback"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

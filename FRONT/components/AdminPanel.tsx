@@ -10,7 +10,7 @@ import { Chevron, Retry } from "./icons";
 
 interface HistoryItem { type: string; at: string; data: Record<string, unknown> | null }
 interface UserRow {
-  id: string; name: string; email: string; lang: string; createdAt: string; lastSeen: string;
+  id: string; seq: number; name: string | null; email: string | null; lang: string; createdAt: string; lastSeen: string;
   visits: number; simulations: number; completed: number; minutes: number; history: HistoryItem[];
 }
 interface Stats {
@@ -24,7 +24,7 @@ interface Stats {
   daily: { day: string; simulations: number; activeUsers: number; registrations: number }[];
   hours: number[];
   users: UserRow[];
-  recent: (HistoryItem & { user: string })[];
+  recent: (HistoryItem & { userSeq: number | null })[];
 }
 
 const PASS_KEY = "empathix.admin";
@@ -39,6 +39,8 @@ export function AdminPanel() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const locale = lang === "he" ? "he-IL" : lang === "fr" ? "fr-FR" : "en-GB";
+  /** Anonymous users are shown by number; users from the old sign-up keep their name. */
+  const userLabel = (u: Pick<UserRow, "seq" | "name">) => `${t("adUser")} #${u.seq}${u.name ? ` · ${u.name}` : ""}`;
   const fmt = (iso: string) => new Date(iso).toLocaleString(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Jerusalem" });
 
   const load = useCallback(async (password: string) => {
@@ -71,13 +73,13 @@ export function AdminPanel() {
 
   const users = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return (stats?.users ?? []).filter((u) => !s || u.name.toLowerCase().includes(s) || u.email.includes(s));
+    return (stats?.users ?? []).filter((u) => !s || userLabel(u).toLowerCase().includes(s) || String(u.seq) === s.replace("#", ""));
   }, [stats, q]);
 
   const exportCsv = () => {
     if (!stats) return;
-    const head = [t("adColName"), t("adColEmail"), t("adColJoined"), t("adColLast"), t("adColVisits"), t("adColSims"), t("adColDone"), t("adColMinutes")];
-    const rows = stats.users.map((u) => [u.name, u.email, fmt(u.createdAt), fmt(u.lastSeen), u.visits, u.simulations, u.completed, u.minutes]);
+    const head = [t("adColName"), t("adColJoined"), t("adColLast"), t("adColVisits"), t("adColSims"), t("adColDone"), t("adColMinutes")];
+    const rows = stats.users.map((u) => [userLabel(u), fmt(u.createdAt), fmt(u.lastSeen), u.visits, u.simulations, u.completed, u.minutes]);
     const csv = [head, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
@@ -222,7 +224,7 @@ export function AdminPanel() {
             <table className="ex-table">
               <thead>
                 <tr>
-                  <th>{t("adColName")}</th><th>{t("adColEmail")}</th><th>{t("adColJoined")}</th><th>{t("adColLast")}</th>
+                  <th>{t("adColName")}</th><th>{t("adColJoined")}</th><th>{t("adColLast")}</th>
                   <th>{t("adColVisits")}</th><th>{t("adColSims")}</th><th>{t("adColDone")}</th><th>{t("adColMinutes")}</th><th />
                 </tr>
               </thead>
@@ -230,8 +232,7 @@ export function AdminPanel() {
                 {users.map((u) => (
                   <Fragment key={u.id}>
                     <tr className={open === u.id ? "is-open" : undefined}>
-                      <td dir="auto">{u.name}</td>
-                      <td dir="ltr">{u.email}</td>
+                      <td dir="auto">{userLabel(u)}</td>
                       <td>{fmt(u.createdAt)}</td>
                       <td>{fmt(u.lastSeen)}</td>
                       <td>{u.visits}</td>
@@ -246,7 +247,7 @@ export function AdminPanel() {
                     </tr>
                     {open === u.id && (
                       <tr className="ex-table__detail">
-                        <td colSpan={9}>
+                        <td colSpan={8}>
                           <ul className="ex-feed">
                             {u.history.map((e, i) => <li key={i}><span className="ex-feed__at">{fmt(e.at)}</span>{evText(e)}</li>)}
                           </ul>
@@ -264,7 +265,7 @@ export function AdminPanel() {
         {stats.recent.length === 0 ? <p className="ex-note">{t("adNoData")}</p> : (
           <ul className="ex-feed">
             {stats.recent.map((e, i) => (
-              <li key={i}><span className="ex-feed__at">{fmt(e.at)}</span><strong dir="auto">{e.user}</strong> · {evText(e)}</li>
+              <li key={i}><span className="ex-feed__at">{fmt(e.at)}</span><strong dir="auto">{e.userSeq ? `${t("adUser")} #${e.userSeq}` : "—"}</strong> · {evText(e)}</li>
             ))}
           </ul>
         )}

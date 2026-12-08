@@ -1,22 +1,20 @@
 import { Router } from "express";
-import { addEvent, dbEnabled, registerUser } from "../lib/db";
-import { parseEvent, parseRegistration } from "../lib/validate";
+import { addEvent, createVisitor, dbEnabled } from "../lib/db";
+import { parseEvent, parseLang } from "../lib/validate";
 
 /**
  * Usage tracking for the admin screen.
- * POST /api/track/register { name, email, lang } → { userId }
+ * POST /api/track/visitor  { lang } → { userId }   (anonymous: one per browser, no sign-up)
  * POST /api/track/event    { userId, type, data } → { ok }
  * Only metadata is stored (scenario, language, duration, counts) — never transcripts or recordings.
  */
 export const trackRouter = Router()
-  .post("/register", async (req, res) => {
-    const reg = parseRegistration(req.body);
-    if (!reg) return res.status(400).json({ error: "bad_registration" });
+  .post("/visitor", async (req, res) => {
     if (!dbEnabled()) return res.json({ userId: null });
     try {
-      res.json({ userId: await registerUser(reg.name, reg.email, reg.lang) });
+      res.json({ userId: await createVisitor(parseLang(req.body?.lang)) });
     } catch (e) {
-      console.error("[track] register", e);
+      console.error("[track] visitor", e);
       res.status(502).json({ error: "db_failed" });
     }
   })

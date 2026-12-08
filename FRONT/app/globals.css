@@ -320,10 +320,6 @@ button { font-family: inherit; }
   @page { margin: 18mm; }
 }
 
-/* Registration (welcome) */
-.ex-reg { display: grid; gap: var(--space-4); width: min(420px, 100%); margin: var(--space-8) auto 0; text-align: start; }
-.ex-reg .ex-btn { justify-self: center; margin-top: var(--space-2); }
-
 /* Admin */
 .ex-admin-login { display: grid; gap: var(--space-4); width: min(420px, 100%); padding: var(--space-8); }
 .ex-admin { width: min(1200px, 100%); margin: var(--space-6) auto 0; padding: var(--space-8); }
